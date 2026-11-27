@@ -5,6 +5,7 @@ src/algolab/tracing.py
 src/algolab.egg-info/PKG-INFO
 src/algolab.egg-info/SOURCES.txt
 src/algolab.egg-info/dependency_links.txt
+src/algolab.egg-info/requires.txt
 src/algolab.egg-info/top_level.txt
 src/algolab/algorithms/searching.py
 src/algolab/algorithms/shortest_path.py

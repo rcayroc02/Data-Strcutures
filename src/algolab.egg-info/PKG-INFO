@@ -1,3 +1,14 @@
 Metadata-Version: 2.4
 Name: algolab
-Version: 0.0.0
+Version: 0.1.0
+Summary: Data structures and algorithms from scratch, with step-by-step visualization
+Requires-Python: >=3.12
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"
+Requires-Dist: hypothesis; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+Requires-Dist: mypy; extra == "dev"
+Provides-Extra: app
+Requires-Dist: streamlit; extra == "app"
+Requires-Dist: matplotlib; extra == "app"
