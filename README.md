@@ -19,7 +19,7 @@ with **step-by-step tracing** so every algorithm can be visualized one compariso
 - **Tested thoroughly**: 500+ tests, including property-based tests with Hypothesis
   that compare each algorithm against a reference implementation.
 
-**[▶ Try the live visualizer](https://data-strcutures.streamlit.app/)**: no installation needed.
+**[Try the live visualizer](https://data-strcutures.streamlit.app/)**: no installation needed.
 
 ## Interactive visualizer
 
@@ -28,11 +28,11 @@ a step slider and autoplay at adjustable speed.
 
 | View | What you see |
 |---|---|
-| 📊 Sorting | Bars colored by comparison, swap or write; live counters; complexity table |
-| 🔍 Searching | Linear and binary search narrowing down on the target |
-| 🕸️ Graphs | BFS, DFS and Dijkstra on your own edge list, with tentative and final distances |
-| 🌳 Trees | The BST path of a search or insertion, node by node |
-| ⏱️ Benchmarks | Measured running time against input size (e.g. bubble vs. merge sort) |
+| Sorting | Bars colored by comparison, swap or write; live counters; complexity table |
+| Searching | Linear and binary search narrowing down on the target |
+| Graphs | BFS, DFS and Dijkstra on your own edge list, with tentative and final distances |
+| Trees | The BST path of a search or insertion, node by node |
+| Benchmarks | Measured running time against input size (e.g. bubble vs. merge sort) |
 
 ```bash
 pip install -e ".[app]"

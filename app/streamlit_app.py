@@ -237,16 +237,18 @@ def step_player(num_steps: int, key: str, signature: object) -> int:
     index = st.session_state[idx_key]
     playing = st.session_state[play_key]
     cols = st.columns([1, 1, 1, 1, 6], vertical_alignment="bottom")
-    cols[0].button("⏮", key=f"{key}_first", help="First step", on_click=go_to, args=(0,))
-    cols[1].button("◀", key=f"{key}_prev", help="Previous step", on_click=go_to, args=(index - 1,))
+    cols[0].button("First", key=f"{key}_first", help="First step", on_click=go_to, args=(0,))
+    cols[1].button(
+        "Prev", key=f"{key}_prev", help="Previous step", on_click=go_to, args=(index - 1,)
+    )
     cols[2].button(
-        "⏸" if playing else "▶︎",
+        "Pause" if playing else "Play",
         key=f"{key}_play",
         help="Pause" if playing else "Play",
         on_click=toggle_play,
         type="primary",
     )
-    cols[3].button("▶▶", key=f"{key}_next", help="Next step", on_click=go_to, args=(index + 1,))
+    cols[3].button("Next", key=f"{key}_next", help="Next step", on_click=go_to, args=(index + 1,))
     if last > 0:
         st.session_state[slider_key] = index
         cols[4].slider(f"Step (of {last})", 0, last, key=slider_key, on_change=from_slider)
@@ -319,7 +321,7 @@ def numbers_input(key: str, default: str) -> list[int] | None:
         size = st.sidebar.slider("Size", 3, MAX_RANDOM, 10, key=f"{key}_size")
         seed_key = f"{key}_seed"
         st.session_state.setdefault(seed_key, 0)
-        if st.sidebar.button("🎲 New random data", key=f"{key}_shuffle"):
+        if st.sidebar.button("New random data", key=f"{key}_shuffle"):
             st.session_state[seed_key] += 1
         rng = random.Random(f"{key}-{st.session_state[seed_key]}")
         return [rng.randint(1, 99) for _ in range(size)]
@@ -355,7 +357,7 @@ def sorting_view() -> None:
     with chart_col:
         st.markdown(f"**{step.action.capitalize()}**: {step.description}")
         st.pyplot(bar_chart(step))
-        st.caption("🟧 compare · 🟥 swap · 🟪 shift / write · 🟩 sorted")
+        st.caption("Orange: compare · Red: swap · Purple: shift / write · Green: sorted")
     with info_col:
         counts = count_actions(steps, index)
         writes = counts["shift"] + counts["insert"] + counts["write"]
@@ -464,7 +466,7 @@ def graph_view() -> None:
         if step.action == "relax":
             u, v = (vertices[i] for i in step.highlights)
             highlight_edges = frozenset({(u, v)})
-        legend = "🟧 current · 🟨 reached (tentative) · 🟩 settled · ⬜ unreached"
+        legend = "Orange: current · Yellow: reached (tentative) · Green: settled · White: unreached"
     else:
         palette = {
             "queued": YELLOW,
@@ -476,9 +478,9 @@ def graph_view() -> None:
             if step.state[i] in palette:
                 colors[vertex] = palette[step.state[i]]
         legend = (
-            "🟧 current · 🟨 in queue · 🟩 visited · ⬜ unseen"
+            "Orange: current · Yellow: in queue · Green: visited · White: unseen"
             if name == "Breadth-first search"
-            else "🟧 current · 🟨 on the stack · 🟩 finished · ⬜ unseen"
+            else "Orange: current · Yellow: on the stack · Green: finished · White: unseen"
         )
     for i in current:
         colors[vertices[i]] = ORANGE
@@ -568,7 +570,7 @@ def tree_view() -> None:
     with tree_col:
         st.markdown(message)
         st.graphviz_chart(bst_to_dot(shown, colors), width="stretch")
-        st.caption("🟧 current · 🟨 visited · 🟩 found / inserted · 🟥 not found")
+        st.caption("Orange: current · Yellow: visited · Green: found / inserted · Red: not found")
     with info_col:
         st.markdown("##### Tree")
         c1, c2 = st.columns(2)
@@ -665,19 +667,19 @@ def benchmark_view() -> None:
 # ----------------------------------------------------------------------
 
 VIEWS: dict[str, Callable[[], None]] = {
-    "📊 Sorting": sorting_view,
-    "🔍 Searching": searching_view,
-    "🕸️ Graphs": graph_view,
-    "🌳 Trees": tree_view,
-    "⏱️ Benchmarks": benchmark_view,
+    "Sorting": sorting_view,
+    "Searching": searching_view,
+    "Graphs": graph_view,
+    "Trees": tree_view,
+    "Benchmarks": benchmark_view,
 }
 
 
 def main() -> None:
-    st.set_page_config(page_title="algolab · Algorithm Visualizer", page_icon="📊", layout="wide")
+    st.set_page_config(page_title="algolab · Algorithm Visualizer", layout="wide")
     st.sidebar.title("Algorithm Visualizer")
     view = st.sidebar.radio("View", list(VIEWS), key="view", label_visibility="collapsed")
-    if view != "⏱️ Benchmarks":
+    if view != "Benchmarks":
         # Drawn before the view so autoplay's st.rerun() never skips it (which would reset it).
         st.sidebar.slider("Playback speed (steps/s)", 1, 20, 4, key="speed")
     st.sidebar.divider()
