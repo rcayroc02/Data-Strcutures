@@ -5,6 +5,7 @@
 ![Coverage](https://img.shields.io/badge/coverage-99%25-brightgreen)
 ![mypy](https://img.shields.io/badge/mypy-strict-blue)
 [![Ruff](https://img.shields.io/badge/code%20style-ruff-261230)](https://github.com/astral-sh/ruff)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://data-strcutures.streamlit.app/)
 
 Data structures and algorithms implemented from scratch in modern, fully typed Python,
 with **step-by-step tracing** so every algorithm can be visualized one comparison at a time.
@@ -18,9 +19,7 @@ with **step-by-step tracing** so every algorithm can be visualized one compariso
 - **Tested thoroughly**: 500+ tests, including property-based tests with Hypothesis
   that compare each algorithm against a reference implementation.
 
-<!-- After deploying, uncomment and paste your Streamlit Community Cloud URL:
-**[▶ Try the live visualizer](https://YOUR-APP.streamlit.app)**
--->
+**[▶ Try the live visualizer](https://data-strcutures.streamlit.app/)**: no installation needed.
 
 ## Interactive visualizer
 
