@@ -1,3 +1,5 @@
+"""The Step record that every `*_steps` generator yields for the visualizer."""
+
 from dataclasses import dataclass
 from typing import Any
 

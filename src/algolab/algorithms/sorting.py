@@ -1,3 +1,10 @@
+"""Comparison sorts implemented from scratch, each with a step-by-step tracer.
+
+Every `*_steps` generator runs the same algorithm as its plain counterpart and
+copies the whole list into each Step, so consuming all steps costs an extra
+O(n) per step on top of the algorithm itself.
+"""
+
 from collections.abc import Generator, Iterator, Sequence
 
 from algolab._types import Comparable
@@ -230,7 +237,12 @@ def heap_sort[T: Comparable](items: Sequence[T]) -> list[T]:
 
 
 def bubble_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
-    """Same algorithm as `bubble_sort`, yielding a Step per comparison and swap."""
+    """Same algorithm as `bubble_sort`, yielding a Step per comparison and swap.
+
+    Complexity:
+        Steps: O(n) best case, O(n^2) average and worst case.
+        Time: O(n) per step for the state snapshot.
+    """
     data = list(items)
     for end in range(len(data) - 1, 0, -1):
         swapped = False
@@ -246,7 +258,12 @@ def bubble_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
 
 
 def insertion_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
-    """Same algorithm as `insertion_sort`, yielding a Step per comparison, shift, and insert."""
+    """Same algorithm as `insertion_sort`, yielding a Step per comparison, shift, and insert.
+
+    Complexity:
+        Steps: O(n) best case, O(n^2) average and worst case.
+        Time: O(n) per step for the state snapshot.
+    """
     data = list(items)
     for i in range(1, len(data)):
         act = data[i]
@@ -266,7 +283,12 @@ def insertion_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
 
 
 def selection_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
-    """Same algorithm as `selection_sort`, yielding a Step per comparison and swap."""
+    """Same algorithm as `selection_sort`, yielding a Step per comparison and swap.
+
+    Complexity:
+        Steps: O(n^2) in all cases.
+        Time: O(n) per step for the state snapshot.
+    """
     data = list(items)
     for i in range(len(data) - 1):
         min_idx = i
@@ -286,7 +308,15 @@ def selection_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
 
 
 def merge_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
-    """Same algorithm as `merge_sort`, yielding a Step per comparison and write."""
+    """Same algorithm as `merge_sort`, yielding a Step per comparison and write.
+
+    Unlike `merge_sort`, it merges in place over a single list (with temporary
+    copies of each half), so every Step shows the whole array.
+
+    Complexity:
+        Steps: O(n log n) in all cases.
+        Time: O(n) per step for the state snapshot. Space: O(n) working memory.
+    """
     data = list(items)
 
     def _merge(lo: int, mid: int, hi: int) -> Iterator[Step]:
@@ -333,7 +363,12 @@ def merge_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
 
 
 def quick_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
-    """Same algorithm as `quick_sort`, yielding a Step per comparison and swap."""
+    """Same algorithm as `quick_sort`, yielding a Step per comparison and swap.
+
+    Complexity:
+        Steps: O(n log n) average, O(n^2) worst case.
+        Time: O(n) per step for the state snapshot.
+    """
     data = list(items)
 
     def _partition(lo: int, hi: int) -> Generator[Step, None, tuple[int, int]]:
@@ -371,7 +406,12 @@ def quick_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
 
 
 def heap_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
-    """Same algorithm as `heap_sort`, yielding a Step per comparison and swap."""
+    """Same algorithm as `heap_sort`, yielding a Step per comparison and swap.
+
+    Complexity:
+        Steps: O(n log n) in all cases.
+        Time: O(n) per step for the state snapshot.
+    """
     data = list(items)
     n = len(data)
 

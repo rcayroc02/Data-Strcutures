@@ -1,6 +1,7 @@
 README.md
 pyproject.toml
 src/algolab/__init__.py
+src/algolab/_types.py
 src/algolab/tracing.py
 src/algolab.egg-info/PKG-INFO
 src/algolab.egg-info/SOURCES.txt
@@ -16,3 +17,12 @@ src/algolab/structures/graph.py
 src/algolab/structures/heap.py
 src/algolab/structures/linked_list.py
 src/algolab/structures/stack_queue.py
+tests/test_bst.py
+tests/test_graph.py
+tests/test_heap.py
+tests/test_linked_list.py
+tests/test_searching.py
+tests/test_shortest_path.py
+tests/test_sorting.py
+tests/test_stack_queue.py
+tests/test_traversal.py

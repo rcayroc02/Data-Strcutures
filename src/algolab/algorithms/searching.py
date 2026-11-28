@@ -1,3 +1,5 @@
+"""Linear and binary search, with step-by-step tracing for the visualizer."""
+
 from collections.abc import Iterator, Sequence
 
 from algolab._types import Comparable
@@ -17,6 +19,14 @@ def linear_search[T](items: Sequence[T], target: T) -> int:
 
 
 def linear_search_steps[T](items: Sequence[T], target: T) -> Iterator[Step]:
+    """Same algorithm as `linear_search`, yielding a Step per comparison.
+
+    The last Step is "found" (highlighting the index) or "not_found".
+
+    Complexity:
+        Time: O(n) to consume every step. Space: O(n) for the state snapshot,
+        which is shared by all steps because the input is never modified.
+    """
     state = tuple(items)
     for i, value in enumerate(state):
         yield Step("compare", state, (i,), f"Compare {value} with {target}")
@@ -49,6 +59,15 @@ def binary_search[T: Comparable](items: Sequence[T], target: T) -> int:
 
 
 def binary_search_steps[T: Comparable](items: Sequence[T], target: T) -> Iterator[Step]:
+    """Same algorithm as `binary_search`, yielding a Step per comparison.
+
+    The input MUST be sorted in ascending order. The last Step is "found"
+    (highlighting the index) or "not_found".
+
+    Complexity:
+        Time: O(n) to snapshot the input, then O(log n) steps.
+        Space: O(n) for the state snapshot, shared by all steps.
+    """
     state = tuple(items)
     lo, hi = 0, len(state) - 1
     while lo <= hi:

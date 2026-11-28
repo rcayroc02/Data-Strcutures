@@ -1,3 +1,5 @@
+"""Singly linked list with head and tail pointers."""
+
 from collections.abc import Iterable, Iterator
 
 
@@ -20,6 +22,13 @@ class LinkedList[T]:
     """
 
     def __init__(self, items: Iterable[T] = ()) -> None:
+        """Create a list holding items in the same order.
+
+        Args:
+            items: Initial values. Defaults to an empty list.
+
+        Time: O(n).
+        """
         self._head: _Node[T] | None = None
         self._tail: _Node[T] | None = None
         self._size = 0
@@ -45,7 +54,13 @@ class LinkedList[T]:
         self._size += 1
 
     def pop_front(self) -> T:
-        """Remove and return the first value. Time: O(1)."""
+        """Remove and return the first value.
+
+        Raises:
+            IndexError: If the list is empty.
+
+        Time: O(1).
+        """
         if self._head is None:
             raise IndexError("pop from empty list")
         value = self._head.value
@@ -56,7 +71,17 @@ class LinkedList[T]:
         return value
 
     def insert(self, index: int, value: T) -> None:
-        """Insert value at the given index. Time: O(n)."""
+        """Insert value so that it ends up at the given index.
+
+        Args:
+            index: Position from 0 to len(self), both inclusive.
+            value: Value to insert.
+
+        Raises:
+            IndexError: If index is out of range. Negative indices are not supported.
+
+        Time: O(n); O(1) at either end.
+        """
         if index < 0 or index > self._size:
             raise IndexError(f"index {index} out of range")
         if index == 0:
@@ -75,7 +100,13 @@ class LinkedList[T]:
         self._size += 1
 
     def remove(self, value: T) -> None:
-        """Remove the first occurrence of value. Time: O(n)."""
+        """Remove the first occurrence of value.
+
+        Raises:
+            ValueError: If value is not in the list.
+
+        Time: O(n).
+        """
         prev: _Node[T] | None = None
         curr = self._head
         while curr is not None:
@@ -112,13 +143,16 @@ class LinkedList[T]:
         self._head = prev
 
     def __iter__(self) -> Iterator[T]:
+        """Yield values from head to tail. Time: O(n) to iterate."""
         node = self._head
         while node is not None:
             yield node.value
             node = node.next_node
 
     def __len__(self) -> int:
+        """Return the number of values in the list. Time: O(1)."""
         return self._size
 
     def __repr__(self) -> str:
+        """Return the values in order, e.g. ``LinkedList([1, 2])``. Time: O(n)."""
         return f"LinkedList({list(self)!r})"

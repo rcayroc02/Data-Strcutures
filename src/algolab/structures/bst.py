@@ -1,3 +1,5 @@
+"""Unbalanced binary search tree with iterative operations and traversals."""
+
 from collections.abc import Iterable, Iterator
 
 from algolab._types import Comparable
@@ -36,6 +38,13 @@ class BinarySearchTree[T: Comparable]:
     """
 
     def __init__(self, items: Iterable[T] = ()) -> None:
+        """Create a tree, inserting items in order (duplicates are skipped).
+
+        Args:
+            items: Initial values. Defaults to an empty tree.
+
+        Time: O(n * h) for n items.
+        """
         self._root: _Node[T] | None = None
         self._size = 0
         for item in items:
@@ -188,6 +197,7 @@ class BinarySearchTree[T: Comparable]:
         return levels
 
     def __len__(self) -> int:
+        """Return the number of values in the tree. Time: O(1)."""
         return self._size
 
     # ------------------------------------------------------------------
@@ -315,4 +325,5 @@ class BinarySearchTree[T: Comparable]:
                 queue.enqueue(node.right)
 
     def __repr__(self) -> str:
+        """Return the values in ascending order, e.g. ``BinarySearchTree([1, 2])``. Time: O(n)."""
         return f"BinarySearchTree({list(self)!r})"

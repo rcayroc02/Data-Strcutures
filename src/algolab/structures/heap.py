@@ -1,3 +1,5 @@
+"""Binary min-heap and a stable min-priority queue built on top of it."""
+
 from collections.abc import Iterable, Iterator
 
 from algolab._types import Comparable
@@ -22,6 +24,13 @@ class MinHeap[T: Comparable]:
     """
 
     def __init__(self, items: Iterable[T] = ()) -> None:
+        """Create a heap from items using bottom-up heapify.
+
+        Args:
+            items: Initial elements. Defaults to an empty heap.
+
+        Time: O(n).
+        """
         self._data: list[T] = list(items)
         self._heapify()
 
@@ -99,16 +108,20 @@ class MinHeap[T: Comparable]:
                 break
 
     def __len__(self) -> int:
+        """Return the number of elements in the heap. Time: O(1)."""
         return len(self._data)
 
     def __iter__(self) -> Iterator[T]:
         """Iterate over elements in internal heap order (not sorted).
 
         To consume elements in ascending order, call ``pop()`` repeatedly.
+
+        Time: O(n) to iterate.
         """
         return iter(self._data)
 
     def __repr__(self) -> str:
+        """Return the elements in internal heap order. Time: O(n)."""
         return f"MinHeap({self._data!r})"
 
 
@@ -143,6 +156,7 @@ class PriorityQueue[P: Comparable, T]:
     """
 
     def __init__(self) -> None:
+        """Create an empty priority queue. Time: O(1)."""
         self._heap: MinHeap[_Entry[P, T]] = MinHeap()
         self._counter = 0
 
@@ -182,4 +196,5 @@ class PriorityQueue[P: Comparable, T]:
         return self._heap.is_empty()
 
     def __len__(self) -> int:
+        """Return the number of entries in the priority queue. Time: O(1)."""
         return len(self._heap)

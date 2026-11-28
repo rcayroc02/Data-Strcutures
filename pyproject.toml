@@ -24,7 +24,16 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+select = ["E", "F", "I", "UP", "B", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Docstrings are required for the library, not for tests, benchmarks or the demo app.
+"tests/**" = ["D"]
+"benchmarks/**" = ["D"]
+"app/**" = ["D"]
 
 [tool.mypy]
 strict = true

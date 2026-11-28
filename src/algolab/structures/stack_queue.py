@@ -1,3 +1,5 @@
+"""LIFO stack and FIFO queue, both backed by `LinkedList`."""
+
 from collections.abc import Iterator
 
 from algolab.structures.linked_list import LinkedList
@@ -15,6 +17,7 @@ class Stack[T]:
     """
 
     def __init__(self) -> None:
+        """Create an empty stack. Time: O(1)."""
         self._items: LinkedList[T] = LinkedList()
 
     def push(self, value: T) -> None:
@@ -50,13 +53,18 @@ class Stack[T]:
         return len(self._items) == 0
 
     def __len__(self) -> int:
+        """Return the number of elements in the stack. Time: O(1)."""
         return len(self._items)
 
     def __iter__(self) -> Iterator[T]:
-        """Iterate from the top of the stack to the bottom, without consuming it."""
+        """Iterate from the top of the stack to the bottom, without consuming it.
+
+        Time: O(n) to iterate.
+        """
         return iter(self._items)
 
     def __repr__(self) -> str:
+        """Return the elements from top to bottom. Time: O(n)."""
         return f"Stack({list(self)!r})"
 
 
@@ -73,6 +81,7 @@ class Queue[T]:
     """
 
     def __init__(self) -> None:
+        """Create an empty queue. Time: O(1)."""
         self._items: LinkedList[T] = LinkedList()
 
     def enqueue(self, value: T) -> None:
@@ -108,11 +117,16 @@ class Queue[T]:
         return len(self._items) == 0
 
     def __len__(self) -> int:
+        """Return the number of elements in the queue. Time: O(1)."""
         return len(self._items)
 
     def __iter__(self) -> Iterator[T]:
-        """Iterate from the front of the queue to the back, without consuming it."""
+        """Iterate from the front of the queue to the back, without consuming it.
+
+        Time: O(n) to iterate.
+        """
         return iter(self._items)
 
     def __repr__(self) -> str:
+        """Return the elements from front to back. Time: O(n)."""
         return f"Queue({list(self)!r})"
