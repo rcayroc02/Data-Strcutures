@@ -7,6 +7,8 @@ from hypothesis import strategies as st
 from algolab.algorithms.sorting import (
     bubble_sort,
     bubble_sort_steps,
+    heap_sort,
+    heap_sort_steps,
     insertion_sort,
     insertion_sort_steps,
     merge_sort,
@@ -23,9 +25,11 @@ SORTERS = {
     "selection": (selection_sort, selection_sort_steps),
     "merge": (merge_sort, merge_sort_steps),
     "quick": (quick_sort, quick_sort_steps),
+    "heap": (heap_sort, heap_sort_steps),
 }
 STABLE = {"bubble", "insertion", "merge"}
-FAST = {"merge", "quick"}  # los O(n log n); los O(n²) tardarían demasiado con 5000 elementos
+FAST = {"merge", "quick", "heap"}
+# los O(n log n); los O(n²) tardarían demasiado con 5000 elementos
 CASES = [
     [],
     [1],

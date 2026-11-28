@@ -15,6 +15,25 @@ def _median_of_three[T: Comparable](a: T, b: T, c: T) -> T:
     return c if b < c else b
 
 
+def _sift_down_max[T: Comparable](data: list[T], index: int, end: int) -> None:
+    """Restore the max-heap invariant for `index` within `data[:end]` using only `<`."""
+    while True:
+        left = 2 * index + 1
+        if left >= end:
+            break
+
+        largest = left
+        right = left + 1
+        if right < end and data[largest] < data[right]:
+            largest = right
+
+        if data[index] < data[largest]:
+            data[index], data[largest] = data[largest], data[index]
+            index = largest
+        else:
+            break
+
+
 # --- Sorting algorithms ---
 
 
@@ -180,6 +199,33 @@ def quick_sort[T: Comparable](items: Sequence[T]) -> list[T]:
     return data
 
 
+def heap_sort[T: Comparable](items: Sequence[T]) -> list[T]:
+    """Sort a sequence using in-place max-heap sort.
+
+    Args:
+        items: Elements to sort. The input is not modified.
+
+    Returns:
+        A new sorted list.
+
+    Complexity:
+        Time: O(n log n) in all cases.
+        Space: O(1) extra, beyond the returned copy.
+        Stable: no.
+    """
+    data = list(items)
+    n = len(data)
+
+    for index in range(n // 2 - 1, -1, -1):
+        _sift_down_max(data, index, n)
+
+    for end in range(n - 1, 0, -1):
+        data[0], data[end] = data[end], data[0]
+        _sift_down_max(data, 0, end)
+
+    return data
+
+
 # --- Step-by-step tracing ---
 
 
@@ -321,4 +367,61 @@ def quick_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
                 hi = lt - 1
 
     yield from _sort(0, len(data) - 1)
+    yield Step("done", tuple(data), (), "Sorted")
+
+
+def heap_sort_steps[T: Comparable](items: Sequence[T]) -> Iterator[Step]:
+    """Same algorithm as `heap_sort`, yielding a Step per comparison and swap."""
+    data = list(items)
+    n = len(data)
+
+    def _sift_down_steps(index: int, end: int, phase: str) -> Iterator[Step]:
+        while True:
+            left = 2 * index + 1
+            if left >= end:
+                break
+
+            largest = left
+            right = left + 1
+            if right < end:
+                yield Step(
+                    "compare",
+                    tuple(data),
+                    (left, right),
+                    f"{phase}: compare children {data[left]} and {data[right]}",
+                )
+                if data[largest] < data[right]:
+                    largest = right
+
+            yield Step(
+                "compare",
+                tuple(data),
+                (index, largest),
+                f"{phase}: compare parent {data[index]} and child {data[largest]}",
+            )
+            if data[index] < data[largest]:
+                data[index], data[largest] = data[largest], data[index]
+                yield Step(
+                    "swap",
+                    tuple(data),
+                    (index, largest),
+                    f"{phase}: swap {data[largest]} and {data[index]}",
+                )
+                index = largest
+            else:
+                break
+
+    for index in range(n // 2 - 1, -1, -1):
+        yield from _sift_down_steps(index, n, "Build heap")
+
+    for end in range(n - 1, 0, -1):
+        data[0], data[end] = data[end], data[0]
+        yield Step(
+            "swap",
+            tuple(data),
+            (0, end),
+            f"Extract max: move {data[end]} to index {end}",
+        )
+        yield from _sift_down_steps(0, end, "Extract max")
+
     yield Step("done", tuple(data), (), "Sorted")

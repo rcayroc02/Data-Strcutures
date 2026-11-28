@@ -58,7 +58,6 @@ class Stack[T]:
 
     def __repr__(self) -> str:
         return f"Stack({list(self)!r})"
-        
 
 
 class Queue[T]:

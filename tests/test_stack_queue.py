@@ -124,9 +124,11 @@ def test_stack_works_with_strings():
     assert stack.pop() == "b"
     assert stack.pop() == "a"
 
+
 def test_stack_repr():
     assert repr(Stack[int]()) == "Stack([])"
     assert repr(make_stack(1, 2, 3)) == "Stack([3, 2, 1])"
+
 
 # =====================================================================
 # Queue
@@ -259,10 +261,10 @@ def test_queue_works_with_strings():
     assert queue.dequeue() == "b"
 
 
-
 def test_queue_repr():
     assert repr(Queue[int]()) == "Queue([])"
     assert repr(make_queue(1, 2, 3)) == "Queue([1, 2, 3])"
+
 
 # =====================================================================
 # Comparación aleatoria contra las estructuras estándar (hypothesis)
@@ -305,8 +307,6 @@ class StackMachine(RuleBasedStateMachine):
         assert len(self.real) == len(self.model)
         assert self.real.is_empty() == (not self.model)
 
-    
-
 
 class QueueMachine(RuleBasedStateMachine):
     """Aplica operaciones aleatorias a Queue y a un deque, y compara."""
@@ -342,8 +342,6 @@ class QueueMachine(RuleBasedStateMachine):
         assert list(self.real) == list(self.model)
         assert len(self.real) == len(self.model)
         assert self.real.is_empty() == (not self.model)
-
-   
 
 
 TestStackAgainstList = StackMachine.TestCase
