@@ -18,6 +18,31 @@ with **step-by-step tracing** so every algorithm can be visualized one compariso
 - **Tested thoroughly**: 500+ tests, including property-based tests with Hypothesis
   that compare each algorithm against a reference implementation.
 
+<!-- After deploying, uncomment and paste your Streamlit Community Cloud URL:
+**[▶ Try the live visualizer](https://YOUR-APP.streamlit.app)**
+-->
+
+## Interactive visualizer
+
+A Streamlit app replays any algorithm one step at a time, with previous / next buttons,
+a step slider and autoplay at adjustable speed.
+
+| View | What you see |
+|---|---|
+| 📊 Sorting | Bars colored by comparison, swap or write; live counters; complexity table |
+| 🔍 Searching | Linear and binary search narrowing down on the target |
+| 🕸️ Graphs | BFS, DFS and Dijkstra on your own edge list, with tentative and final distances |
+| 🌳 Trees | The BST path of a search or insertion, node by node |
+| ⏱️ Benchmarks | Measured running time against input size (e.g. bubble vs. merge sort) |
+
+```bash
+pip install -e ".[app]"
+streamlit run app/streamlit_app.py
+```
+
+Invalid input (letters, malformed edges, negative weights for Dijkstra) is reported in the
+page instead of crashing the app.
+
 ## Contents
 
 | Module | What it includes |
@@ -31,6 +56,7 @@ with **step-by-step tracing** so every algorithm can be visualized one compariso
 | `algolab.algorithms.sorting` | Bubble, insertion, selection, merge, quick and heap sort |
 | `algolab.algorithms.traversal` | BFS, DFS and unweighted shortest path |
 | `algolab.algorithms.shortest_path` | Dijkstra and path reconstruction |
+| `algolab.visualization` | Input validation, step counters and Graphviz DOT output for the app |
 
 ### Complexity at a glance
 
@@ -68,16 +94,16 @@ from algolab.structures.bst import BinarySearchTree
 from algolab.structures.heap import PriorityQueue
 
 tree = BinarySearchTree([8, 3, 10, 1, 6, 14])
-list(tree)               # [1, 3, 6, 8, 10, 14]
-list(tree.level_order()) # [8, 3, 10, 1, 6, 14]
-tree.search_path(6)      # [8, 3, 6]
-tree.height()            # 3
+list(tree)  # [1, 3, 6, 8, 10, 14]
+list(tree.level_order())  # [8, 3, 10, 1, 6, 14]
+tree.search_path(6)  # [8, 3, 6]
+tree.height()  # 3
 
 pq = PriorityQueue()
 pq.push(2, "write tests")
 pq.push(1, "fix bug")
-pq.push(2, "refactor")   # same priority: comes out after "write tests" (FIFO)
-pq.pop()                 # (1, 'fix bug')
+pq.push(2, "refactor")  # same priority: comes out after "write tests" (FIFO)
+pq.pop()  # (1, 'fix bug')
 ```
 
 ### Graphs and shortest paths
@@ -93,9 +119,9 @@ g.add_edge("A", "C", 1)
 g.add_edge("C", "B", 2)
 g.add_edge("B", "D", 5)
 
-list(bfs(g, "A"))                     # ['A', 'B', 'C', 'D']
+list(bfs(g, "A"))  # ['A', 'B', 'C', 'D']
 distances, previous = dijkstra(g, "A")
-distances["D"]                        # 8
+distances["D"]  # 8
 reconstruct_path(previous, "A", "D")  # ['A', 'C', 'B', 'D']
 ```
 
@@ -141,6 +167,8 @@ src/algolab/
 ├── structures/      # LinkedList, Stack, Queue, MinHeap, PriorityQueue, BST, Graph
 ├── algorithms/      # searching, sorting, traversal, shortest_path
 ├── tracing.py       # the Step record yielded by every *_steps generator
+├── visualization.py # UI-independent helpers used by the app
 └── _types.py        # the Comparable protocol (anything with __lt__)
+app/streamlit_app.py # the interactive visualizer
 tests/               # pytest + Hypothesis property-based tests
 ```

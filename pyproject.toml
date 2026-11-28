@@ -11,7 +11,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "hypothesis", "ruff", "mypy"]
-app = ["streamlit", "matplotlib"]
+app = ["streamlit>=1.50", "matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

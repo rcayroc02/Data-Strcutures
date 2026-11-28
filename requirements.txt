@@ -1,0 +1,5 @@
+# Used by Streamlit Community Cloud to run app/streamlit_app.py.
+# Installs the library itself (from pyproject.toml) plus the app's dependencies.
+-e .
+streamlit>=1.50
+matplotlib>=3.8
